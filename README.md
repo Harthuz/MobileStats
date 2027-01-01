@@ -4,6 +4,26 @@ Monitor pessoal de uso do Android. O celular registra quais apps ficam em primei
 
 Nenhum dado de uso faz parte deste repositório: eventos, nomes dos apps instalados, senhas, tokens e endereços ficam só na sua máquina.
 
+## Telas
+
+Os prints usam dados fictícios.
+
+### App
+
+<p>
+  <img src="docs/app-geral.png" width="250" alt="Resumo no celular: tempo de tela de hoje, média por dia e gráfico diário">
+  <img src="docs/app-horarios.png" width="250" alt="Horários no celular: uso por hora do dia, separado por categoria">
+  <img src="docs/app-metas.png" width="250" alt="Metas no celular, em tema escuro: dias dentro do limite de redes sociais">
+</p>
+
+### Painel web
+
+![Visão geral: tempo de tela por dia, apps mais usados e categorias](docs/painel-geral.png)
+
+![Horários: média por hora, ranking de apps e mapa de calor da semana](docs/painel-horarios.png)
+
+## Como funciona
+
 ```
 Android (UsageStatsManager → SQLite) ──HTTPS/Tailscale──▶ API (FastAPI) ──▶ PostgreSQL
         ▲                                                   │                   │
