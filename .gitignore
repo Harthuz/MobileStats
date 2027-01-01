@@ -1,0 +1,26 @@
+# Segredos e endereços da rede
+.env
+*.key
+*.crt
+*.pem
+server/certs/
+server/.token*
+local.properties
+*.jks
+*.keystore
+
+# Dados pessoais de uso: nunca versionar
+server/app_names.json
+*.csv
+*.dump
+*.sqlite
+*.db
+*.log
+
+# Gerados
+.venv/
+__pycache__/
+.gradle/
+build/
+*.apk
+.idea/

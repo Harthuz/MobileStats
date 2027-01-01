@@ -1,0 +1,27 @@
+# Postgres do Monitor de uso do Android.
+# A porta é publicada SOMENTE no IP definido em BIND_IP (o do Tailscale),
+# por isso não fica acessível pela rede local nem pela internet.
+# Se o IP do Tailscale mudar, atualize BIND_IP em db/.env.
+services:
+  db:
+    image: postgres:17
+    container_name: mobilestats_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mobilestats
+      POSTGRES_USER: mobilestats
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD em db/.env}
+      TZ: America/Sao_Paulo
+    ports:
+      - "${BIND_IP:?defina BIND_IP em db/.env}:5435:5432"
+    volumes:
+      - mobilestats_pgdata:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mobilestats -d mobilestats"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mobilestats_pgdata:
